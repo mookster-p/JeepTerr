@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เกมจีบเธอ ❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ffd6e7,#ffeede);
+      font-family:sans-serif;
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:40px;
+      border-radius:24px;
+      text-align:center;
+      width:320px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      position:relative;
+    }
+
+    h1{
+      font-size:28px;
+      color:#ff4f81;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:30px;
+    }
+
+    .buttons{
+      position:relative;
+      height:80px;
+    }
+
+    button{
+      border:none;
+      padding:12px 24px;
+      border-radius:999px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    #yesBtn{
+      background:#ff4f81;
+      color:white;
+      margin-right:10px;
+    }
+
+    #noBtn{
+      background:#eee;
+      position:absolute;
+    }
+
+    .heart{
+      position:absolute;
+      font-size:24px;
+      animation:float 4s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) scale(0.5);
+      }
+      to{
+        transform:translateY(-120vh) scale(1.2);
+      }
+    }
+
+    .hidden{
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>มีอะไรจะถาม 🥺</h1>
+    <p>อยู่่ด้วยกันต่อไปอีกนาน ๆ ได้ไหม</p>
+
+    <div class="buttons">
+      <button id="yesBtn">ได้สิ ❤️</button>
+      <button id="noBtn">ไม่อ่ะ</button>
+    </div>
+
+    <h2 id="message" class="hidden">
+      เย้~ ชอบที่สุดเลย 💖
+    </h2>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 220;
+      const y = Math.random() * 50;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.classList.remove("hidden");
+
+      for(let i=0;i<20;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+          (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+          heart.remove();
+        },5000);
+      }
+    });
+  </script>
+
+</body>
+</html>
